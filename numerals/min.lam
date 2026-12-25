@@ -7,5 +7,5 @@ let
   -- 1-tuple
   T = \x\y. y x;
 
-  min = \n\m. n T (K n) (m T (K m));
-in min -- 3 2
+  min = \n\m. let foo = \n. n T (K n) in foo n (foo m);  -- 49 bits
+in min 3 2
